@@ -1,5 +1,7 @@
 const express=require("express");
 const app=express();
+require("dotenv").config();
+const connectDB=require("./config/db");
 const PORT=5000;
 app.get("/",(req,res)=>{
     res.send("Welcome to linkvault api");
@@ -10,6 +12,16 @@ app.get("/api/health",(req,res)=>{
         "message":"LinkVault API is running"
     })
 })
-app.listen(PORT,()=>{
-    console.log(`server is running on port ${PORT}`);
-})
+
+const startServer=async()=>{
+    try{
+        await connectDB();
+        app.listen(process.env.PORT,()=>{
+            console.log(`server running on port ${process.env.PORT}`);
+        })
+    }catch(err){
+        console.log("server failed:",err.message);
+    }
+}
+
+startServer();
