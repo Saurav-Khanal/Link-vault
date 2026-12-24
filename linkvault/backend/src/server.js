@@ -2,7 +2,9 @@ const express=require("express");
 const app=express();
 require("dotenv").config();
 const connectDB=require("./config/db");
-const PORT=5000;
+const bookmarkRoutes=require("./routes/bookmark.routes");
+app.use(express.json());
+app.use("/api/bookmarks",bookmarkRoutes);
 app.get("/",(req,res)=>{
     res.send("Welcome to linkvault api");
 })
