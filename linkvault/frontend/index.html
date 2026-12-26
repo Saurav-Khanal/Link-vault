@@ -14,7 +14,13 @@
     <main>
         <section class="add-bookmark">
             <h2>Add a Bookmark</h2>
-            
+            <form id="bookmark-form">
+                <input type="text" id="title" placeholder="Bookmark title" required>
+                <input type="url" id="url" placeholder="https://example.com" required>
+                <input type="text" id="description" placeholder="Short description">
+                <input type="text" id="category" placeholder="Category">
+                <button type="submit">Save Bookmark</button>
+            </form>
         </section>
     </main>
 </body>
