@@ -57,4 +57,33 @@ const getBookmarkById=async (req,res)=>{
     }
 }
 
-module.exports={createBookmark,getBookmarks,getBookmarkById}
+const updateBookmark=async(req,res)=>{
+    try{
+        const bookmark=await Bookmark.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            {
+                new:true,
+                runValidators:true
+            }
+        )
+        if(!bookmark){
+            return res.status(404).json({
+                success:false,
+                message:"Bookmark not found"
+            })
+        }
+        res.status(200).json({
+            success:true,
+            message:"Bookmark updated successfully",
+            data:bookmark
+        })
+    }catch(err){
+        res.status(500).json({
+            success:false,
+            message:err.message
+        })
+    }
+}
+
+module.exports={createBookmark,getBookmarks,getBookmarkById,updateBookmark}
