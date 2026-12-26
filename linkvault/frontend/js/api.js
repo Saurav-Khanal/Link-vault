@@ -53,3 +53,19 @@ const updateBookmark=async(id,bookmarkData)=>{
         return null;
     }
 }
+
+const deleteBookmark=async(id)=>{
+    try{
+        const response=await fetch(`${API_URL}/${id}`,{
+        method:"DELETE"
+        })
+        if(!response.ok){
+            throw new Error("failed to delete bookmark");
+        }
+        const result=await response.json();
+        return result;
+    }catch(err){
+        console.log("Error deleting bookmark:",err.message);
+        return null;
+    }
+}
