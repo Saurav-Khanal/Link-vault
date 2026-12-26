@@ -107,4 +107,4 @@ const deleteBookmark=async(req,res)=>{
     }
 }
 
-module.exports={createBookmark,getBookmarks,getBookmarkById,updateBookmark}
+module.exports={createBookmark,getBookmarks,getBookmarkById,updateBookmark,deleteBookmark}
