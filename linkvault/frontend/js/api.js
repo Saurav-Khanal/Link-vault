@@ -13,3 +13,23 @@ const getBookmarks=async()=>{
         return [];
     }
 }
+
+const createBookmark=async(bookmarkData)=>{
+  try{
+    const response=await fetch(API_URL,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(bookmarkData)
+    })
+    if(!response.ok){
+        throw new Error("failed to create bookmark");
+    }
+    const result=await response.json();
+    return result.data;
+  }catch(err){
+    console.log("Error creating bookmark",err.message);
+    return null;
+  } 
+}
