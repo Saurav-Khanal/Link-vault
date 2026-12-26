@@ -25,3 +25,16 @@ header h1{
 header p{
     color:#64748b;
 }
+
+main{
+    max-width: 750px;
+    margin: auto;
+}
+
+section{
+    background-color: #ffffff;
+    padding:24px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border:1px solid #e2e8f0
+}
