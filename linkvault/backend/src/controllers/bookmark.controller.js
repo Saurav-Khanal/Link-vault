@@ -86,4 +86,25 @@ const updateBookmark=async(req,res)=>{
     }
 }
 
+const deleteBookmark=async(req,res)=>{
+    try{
+        const bookmark=await Bookmark.findByIdAndDelete(req.params.id);
+        if(!bookmark){
+            return res.status(400).json({
+                success:false,
+                message:"Bookmark not found"
+            })
+        }
+        res.status(200).json({
+            success:true,
+            message:"Bookmark deleted successfully"
+        })
+    }catch(err){
+        res.status(500).json({
+            success:false,
+            message:err.message
+        })
+    }
+}
+
 module.exports={createBookmark,getBookmarks,getBookmarkById,updateBookmark}
