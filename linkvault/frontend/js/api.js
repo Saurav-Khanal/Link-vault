@@ -33,3 +33,23 @@ const createBookmark=async(bookmarkData)=>{
     return null;
   } 
 }
+
+const updateBookmark=async(id,bookmarkData)=>{
+    try{
+        const response=await fetch(`${API_URL}/${id}`,{
+            method:"PATCH",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(bookmarkData)
+        })
+        if(!response.ok){
+            throw new Error("failed to update bookmark");
+        }
+        const result=await response.json();
+        return result.data;
+    }catch(err){
+        console.log("Error updating bookmark",err.message);
+        return null;
+    }
+}
