@@ -1,5 +1,15 @@
 const bookmarkList=document.getElementById("bookmark-list");
-
+bookmarkList.addEventListener("click",async(event)=>{
+    if(event.target.classList.contains("delete-btn")){
+        const id=event.target.dataset.id;
+        const result=await deleteBookmark(id);
+        if(result){
+            await loadBookmarks();
+        }else{
+            alert("Failed to delete bookmark.Please try again.");
+        }
+    }    
+})
 const renderBookmarks=(bookmarks)=>{
     bookmarkList.innerHTML="";
     if(bookmarks.length===0){
