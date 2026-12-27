@@ -14,6 +14,20 @@ const getBookmarks=async()=>{
     }
 }
 
+const getBookmarkById=async(id)=>{
+    try{
+    const response=await fetch(`${API_URL}/${id}`);
+    if(!response.ok){
+        throw new Error("Failed to fetch bookmark");
+    }
+    const result=await response.json();
+    return result.data;
+    }catch(err){
+        console.log("Error fetching bookmark:",err.message);
+        return null;
+    }
+}
+
 const createBookmark=async(bookmarkData)=>{
   try{
     const response=await fetch(API_URL,{
