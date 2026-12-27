@@ -6,4 +6,15 @@ const renderBookmarks=(bookmarks)=>{
         bookmarkList.innerHTML="<p>No bookmarks saved yet</p>";
         return;
     }
+    bookmarks.forEach((bookmark)=>{
+        const bookmarkElement=document.createElement("div");
+        bookmarkElement.innerHTML=`
+        <h3>${bookmark.title}</h3>
+        <a href="${bookmark.url}" target="_blank">${bookmark.url}</a>
+        <p>${bookmark.description}</p>
+        <p>Category:${bookmark.category}</p>
+        `;
+        bookmark.appendChild(bookmarkElement);
+    })
 }
+
