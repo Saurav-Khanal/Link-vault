@@ -12,6 +12,12 @@ bookmarkForm.addEventListener("submit",async(event)=>{
         category
     }
     const result=await createBookmark(bookmarkData);
+    if(result){
+        bookmarkForm.reset();
+        await loadBookmarks();
+    }else{
+        alert("failed to save bookmark.please try again");
+    }
 })
 document.addEventListener("DOMContentLoaded",()=>{
     loadBookmarks();
