@@ -14,6 +14,7 @@ const renderBookmarks=(bookmarks)=>{
         <p>${bookmark.description}</p>
         <p>Category:${bookmark.category}</p>
         `;
+        bookmarkElement.classList.add("bookmark-card");
         bookmarkList.appendChild(bookmarkElement);
     })
 }

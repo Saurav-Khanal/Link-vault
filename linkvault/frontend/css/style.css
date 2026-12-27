@@ -67,3 +67,28 @@ button{
     font-size: 16px;
     cursor: pointer;
 }
+
+#bookmark-list{
+    display: grid;
+    gap:14px;
+}
+
+.bookmark-card{
+    padding: 16px;
+    border:1px solid #e2e2f0;
+}
+
+.bookmark-card h3{
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.bookmark-card a:hover{
+    text-decoration: underline;
+}
+
+.bookmark-card p{
+    color:#64748b;
+    margin-top: 8px;
+    font-size: 14px;
+}
