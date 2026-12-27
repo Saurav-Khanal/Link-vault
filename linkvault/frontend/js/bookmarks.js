@@ -14,7 +14,11 @@ const renderBookmarks=(bookmarks)=>{
         <p>${bookmark.description}</p>
         <p>Category:${bookmark.category}</p>
         `;
-        bookmark.appendChild(bookmarkElement);
+        bookmarkList.appendChild(bookmarkElement);
     })
 }
 
+const loadBookmarks=async()=>{
+    const bookmarks=await getBookmarks();
+    renderBookmarks(bookmarks);
+}
