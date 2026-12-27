@@ -15,7 +15,10 @@ bookmarkList.addEventListener("click",async(event)=>{
             alert("failed to fetch bookmark");
             return;
         }
-        console.log(bookmark);
+        document.getElementById("title").value=bookmark.title;
+        document.getElementById("url").value=bookmark.url;
+        document.getElementById("description").value=bookmark.description;
+        document.getElementById("category").value=bookmark.category;
     }    
 })
 const renderBookmarks=(bookmarks)=>{
