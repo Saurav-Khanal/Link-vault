@@ -8,6 +8,9 @@ bookmarkList.addEventListener("click",async(event)=>{
         }else{
             alert("Failed to delete bookmark.Please try again.");
         }
+    }else if(event.target.classList.contains("edit-btn")){
+        const id=event.target.dataset.id;
+        console.log("Edit bookmark:",id);
     }    
 })
 const renderBookmarks=(bookmarks)=>{
@@ -25,6 +28,9 @@ const renderBookmarks=(bookmarks)=>{
         <p>Category:${bookmark.category}</p>
         <button class="delete-btn" data-id="${bookmark._id}">
         Delete
+        </button>
+        <button class="edit-btn" data-id="${bookmark._id}">
+        Edit
         </button>
         `;
         bookmarkElement.classList.add("bookmark-card");
