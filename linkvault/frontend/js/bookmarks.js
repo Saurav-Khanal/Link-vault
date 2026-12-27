@@ -35,12 +35,14 @@ const renderBookmarks=(bookmarks)=>{
         <a href="${bookmark.url}" target="_blank">${bookmark.url}</a>
         <p>${bookmark.description}</p>
         <p>Category:${bookmark.category}</p>
+        <div class="bookmark-actions">
         <button class="delete-btn" data-id="${bookmark._id}">
         Delete
         </button>
         <button class="edit-btn" data-id="${bookmark._id}">
         Edit
         </button>
+        </div>
         `;
         bookmarkElement.classList.add("bookmark-card");
         bookmarkList.appendChild(bookmarkElement);
