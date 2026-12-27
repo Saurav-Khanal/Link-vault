@@ -1,4 +1,5 @@
 const bookmarkForm=document.getElementById("bookmark-form");
+let editingBookmarkId = null;
 bookmarkForm.addEventListener("submit",async(event)=>{
     event.preventDefault();
     const title=document.getElementById("title").value;
@@ -11,9 +12,15 @@ bookmarkForm.addEventListener("submit",async(event)=>{
         description,
         category
     }
-    const result=await createBookmark(bookmarkData);
+    let result;
+    if(editingBookmarkId){
+        result=await updateBookmark(editingBookmarkId,bookmarkData);
+    }else{
+        result=await createBookmark(bookmarkData);
+    }
     if(result){
         bookmarkForm.reset();
+        editingBookmarkId=null;
         await loadBookmarks();
     }else{
         alert("failed to save bookmark.please try again");

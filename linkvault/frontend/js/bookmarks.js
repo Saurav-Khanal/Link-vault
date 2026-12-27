@@ -15,6 +15,7 @@ bookmarkList.addEventListener("click",async(event)=>{
             alert("failed to fetch bookmark");
             return;
         }
+        editingBookmarkId=id;
         document.getElementById("title").value=bookmark.title;
         document.getElementById("url").value=bookmark.url;
         document.getElementById("description").value=bookmark.description;
