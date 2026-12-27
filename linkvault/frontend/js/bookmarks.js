@@ -10,6 +10,12 @@ bookmarkList.addEventListener("click",async(event)=>{
         }
     }else if(event.target.classList.contains("edit-btn")){
         const id=event.target.dataset.id;
+        const bookmark=await getBookmarkById(id);
+        if(!bookmark){
+            alert("failed to fetch bookmark");
+            return;
+        }
+        console.log(bookmark);
     }    
 })
 const renderBookmarks=(bookmarks)=>{
