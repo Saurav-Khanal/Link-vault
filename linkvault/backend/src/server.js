@@ -1,9 +1,11 @@
+const path = require("path");
 const express=require("express");
 const app=express();
 require("dotenv").config();
 const connectDB=require("./config/db");
 const bookmarkRoutes=require("./routes/bookmark.routes");
 const cors=require("cors");
+app.use(express.static(path.join(__dirname, "../../frontend")));
 app.use(cors());
 app.use(express.json());
 app.use("/api/bookmarks",bookmarkRoutes);
