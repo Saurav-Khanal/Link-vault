@@ -63,5 +63,10 @@ node src/server.js
 ## Screenshots
 ![Homepage](./image.png);
 
+## Future Improvements
+- User authentication
+- Private bookmarks for each user
+- Bookmark search functionality
+
 ### AI DISCLOSURE
-I used ai for the little debugging only not much caused i am quite really good familiar with my tech stack .
+I used ai for the little debugging only not much caused i am quite really good familiar with my tech stack . and i used ai for the deploying it to vercel cause vercel was refusing to show my frontend and i was like frustated why it didnt happpend i tried tried but i cant and i used ai and found i have to make my frontedn serving in public and haev to reomove the seprate frontend folder and i move that to in backend in public and finallly things work out.
